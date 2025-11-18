@@ -1,0 +1,60 @@
+<div class="container">
+  <h2>Jokenpo</h2>
+
+  <div class="subtitle">Pedra • Papel • Tesoura</div>
+
+  <div class="placar">
+    <span class="wins">Vitorias <br> {{ vitoriasUsuario }}</span>
+    <span class="draws">Empates <br> {{ empates }}</span>
+    <span class="losses">Derrotas <br> {{ vitoriasComputador }}</span>
+  </div>
+
+  <div class="seus-pc">
+    <span>Usuario</span>
+    <span>Computador</span>
+  </div>
+
+  <div class="escolhas">
+    <div class="escolha-item" [class.active]="escolhaUsuario">
+      <ng-container *ngIf="escolhaUsuario">
+        <img *ngIf="escolhaUsuario === Escolha.Tesoura" src="https://img.icons8.com/ios-filled/50/scissors.png" alt="Tesoura">
+        <img *ngIf="escolhaUsuario === Escolha.Papel" src="https://img.icons8.com/ios-filled/50/document.png" alt="Papel">
+        <img *ngIf="escolhaUsuario === Escolha.Pedra" src="https://img.icons8.com/ios-filled/50/hand-rock.png" alt="Pedra">
+      </ng-container>
+      <span *ngIf="!escolhaUsuario" class="placeholder-icon">?</span>
+    </div>
+
+    <div class="escolha-item" [class.active]="escolhaComputador">
+      <ng-container *ngIf="escolhaComputador">
+        <img *ngIf="escolhaComputador === Escolha.Tesoura" src="https://img.icons8.com/ios-filled/50/scissors.png" alt="Tesoura">
+        <img *ngIf="escolhaComputador === Escolha.Papel" src="https://img.icons8.com/ios-filled/50/document.png" alt="Papel">
+        <img *ngIf="escolhaComputador === Escolha.Pedra" src="https://img.icons8.com/ios-filled/50/hand-rock.png" alt="Pedra">
+      </ng-container>
+      <span *ngIf="!escolhaComputador" class="placeholder-icon">?</span>
+    </div>
+  </div>
+
+  <p class="resultado-texto" [class.vitoria]="resultado === 'Você Venceu!'" [class.derrota]="resultado === 'Você Perdeu!'">
+    <img *ngIf="resultado === 'Você Venceu!'" src="https://img.icons8.com/ios-filled/50/trophy.png" alt="Trophy" class="result-icon">
+    {{ resultado }}
+  </p>
+
+  <div class="botoes-jogada">
+    <button (click)="jogar(Escolha.Pedra)">
+      <img src="https://img.icons8.com/ios-filled/50/hand-rock.png" alt="Pedra">
+      <span>Rock</span>
+    </button>
+    <button (click)="jogar(Escolha.Papel)">
+      <img src="https://img.icons8.com/ios-filled/50/document.png" alt="Papel">
+      <span>Paper</span>
+    </button>
+    <button (click)="jogar(Escolha.Tesoura)">
+      <img src="https://img.icons8.com/ios-filled/50/scissors.png" alt="Tesoura">
+      <span>Scissors</span>
+    </button>
+  </div>
+
+  <button class="reset-button" (click)="resetarPlacar()">
+    Reset Score
+  </button>
+</div>

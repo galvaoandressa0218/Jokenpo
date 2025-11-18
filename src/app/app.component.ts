@@ -1,13 +1,17 @@
+// src/app/app.component.ts
+
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
+import { JokenpoComponent } from './jokenpo/jokenpo.component'; // Verifique o caminho!
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet],
+  standalone: true, // Se esta linha estiver aqui, você usa Standalone
+  imports: [CommonModule, RouterOutlet, JokenpoComponent], // ADICIONE AQUI
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'Jokenpo';
+  title = 'jokenpo-game';
 }

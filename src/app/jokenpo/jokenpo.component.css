@@ -1,0 +1,224 @@
+/* Estilização Geral do Fundo */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5; /* Fundo suave */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Estilização do Container Principal */
+.container {
+  max-width: 700px;
+  width: 90%;
+  margin: 40px auto;
+  padding: 35px;
+  text-align: center;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 25px; 
+}
+
+/* Títulos e Ícones */
+.game-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 5px;
+  /* Darker grey filter */
+  filter: invert(20%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(50%); 
+}
+
+h2 {
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 5px;
+  font-size: 2.2em;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #888;
+  font-size: 0.9em;
+  margin-bottom: 25px;
+}
+
+/* --- Placar (Wins/Draws/Losses) --- */
+.placar {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.placar span {
+  flex: 1;
+  padding: 20px 10px;
+  border-radius: 12px;
+  font-size: 1.1em;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.4;
+}
+
+.placar .wins {
+  background-color: #e6ffe6; /* Light green */
+  color: #28a745; /* Darker green */
+}
+.placar .draws {
+  background-color: #fff9e6; /* Light yellow */
+  color: #ffc107; /* Darker yellow */
+}
+.placar .losses {
+  background-color: #ffe6e6; /* Light red */
+  color: #dc3545; /* Darker red */
+}
+
+/* --- Títulos "You" e "Computer" --- */
+.seus-pc {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+  color: #6c757d;
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+.seus-pc span {
+  flex: 1;
+  text-align: center;
+}
+
+/* --- Escolhas Atuais (Sua Escolha vs. Computador) --- */
+.escolhas {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.escolha-item {
+  flex: 1;
+  min-height: 120px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f7f9fc;
+  border: 2px solid #e9ecef;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+}
+
+.escolha-item.active {
+  border-color: #6f42c1; /* Cor de borda quando a escolha é feita */
+  background-color: #f2f0f7;
+}
+
+.escolha-item img {
+  width: 60px;
+  height: 60px;
+  /* Cor roxa */
+  filter: invert(30%) sepia(30%) saturate(1000%) hue-rotate(240deg) brightness(80%); 
+}
+
+.escolha-item .placeholder-icon {
+  font-size: 3em;
+  color: #ccc;
+  font-weight: 300;
+}
+
+/* --- Resultado da Rodada --- */
+.resultado-texto {
+  font-size: 1.6em;
+  font-weight: bold;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.resultado-texto .result-icon {
+  width: 30px;
+  height: 30px;
+  /* Cor troféu */
+  filter: invert(50%) sepia(100%) saturate(1000%) hue-rotate(60deg) brightness(70%); 
+}
+
+.resultado-texto.vitoria {
+  color: #28a745;
+  background-color: #e6ffe6;
+}
+.resultado-texto.derrota {
+  color: #dc3545;
+  background-color: #ffe6e6;
+}
+.resultado-texto:not(.vitoria):not(.derrota) { /* Empate ou Inicial */
+  color: #495057;
+  background-color: #e9ecef;
+}
+
+/* --- Botões de Jogada --- */
+.botoes-jogada {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.botoes-jogada button {
+  flex: 1;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  padding: 20px 10px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #495057;
+}
+
+.botoes-jogada button img {
+  width: 40px;
+  height: 40px;
+  /* Dark grey filter */
+  filter: invert(30%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(50%); 
+}
+
+.botoes-jogada button:hover {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+}
+
+/* --- Reset Button --- */
+.reset-button {
+  width: 100%;
+  padding: 15px;
+  background-color: #6f42c1; /* Roxo para o botão de reset */
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.reset-button:hover {
+  background-color: #5a369e; /* Roxo mais escuro no hover */
+}
